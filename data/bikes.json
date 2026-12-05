@@ -1,0 +1,80 @@
+[
+  {
+    "id": "honda-cb125r",
+    "name": "Honda CB125R",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Naked (Neo-Sports Café)",
+    "engine": "125cc Liquid-Cooled DOHC Single",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 130,
+    "seat_height_mm": 816,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 5149, "used_avg": 3600 },
+      "BE": { "currency": "EUR", "new_avg": 5199, "used_avg": 3650 },
+      "DE": { "currency": "EUR", "new_avg": 5190, "used_avg": 3600 },
+      "RO": { "currency": "EUR", "new_avg": 5150, "used_avg": 3400 },
+      "UK": { "currency": "GBP", "new_avg": 4699, "used_avg": 3200 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "honda-grom-msx125",
+    "name": "Honda Grom (MSX125)",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Mini-Moto",
+    "engine": "124cc Air-Cooled Single (5-Speed)",
+    "power_kw": 7.4,
+    "power_hp": 10,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 103,
+    "seat_height_mm": 761,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 4199, "used_avg": 2900 },
+      "BE": { "currency": "EUR", "new_avg": 4249, "used_avg": 2950 },
+      "DE": { "currency": "EUR", "new_avg": 4190, "used_avg": 2900 },
+      "RO": { "currency": "EUR", "new_avg": 4150, "used_avg": 2800 },
+      "UK": { "currency": "GBP", "new_avg": 3999, "used_avg": 2700 },
+      "US": { "currency": "USD", "new_avg": 3599, "used_avg": 2800 }
+    }
+  },
+  {
+    "id": "ktm-125-duke",
+    "name": "KTM 125 Duke",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Naked",
+    "engine": "125cc Liquid-Cooled Single",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 154,
+    "seat_height_mm": 800,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 5399, "used_avg": 3700 },
+      "BE": { "currency": "EUR", "new_avg": 5499, "used_avg": 3750 },
+      "DE": { "currency": "EUR", "new_avg": 5499, "used_avg": 3750 },
+      "RO": { "currency": "EUR", "new_avg": 5450, "used_avg": 3500 },
+      "UK": { "currency": "GBP", "new_avg": 4899, "used_avg": 3300 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "aprilia-rs-125",
+    "name": "Aprilia RS 125",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Sport",
+    "engine": "124.2cc Liquid-Cooled Single",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 144,
+    "seat_height_mm": 820,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 5499, "used_avg": 3800 },
+      "BE": { "currency": "EUR", "new_avg": 5599, "used_avg": 3850 },
+      "DE": { "currency": "EUR", "new_avg": 5499, "used_avg": 3800 },
