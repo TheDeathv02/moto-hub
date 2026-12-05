@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoLearn — Motorcycles, 3D Fit & Country Rules</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f97316;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: var(--card);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); text-decoration: none; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main { max-width: 1000px; margin: 3rem auto; padding: 0 1.5rem; }
+    .hero { background: var(--card); padding: 2.5rem; border-radius: 12px; border: 1px solid #334155; }
+    .hero h1 { font-size: 2rem; margin-bottom: 0.75rem; }
+    .hero p { color: var(--muted); margin-bottom: 1.5rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">🏍️ MotoLearn</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#bikes">Bikes & 3D Fit</a>
+      <a href="#rules">Country Rules</a>
+      <a href="#quiz">Practice Test</a>
+    </nav>
+    <div>
+      <label for="countrySelect" style="font-size:0.85rem; color:var(--muted); margin-right:6px;">Region:</label>
+      <select id="countrySelect">
+        <option value="FR">🇫🇷 France (EUR)</option>
+        <option value="BE">🇧🇪 Belgium (EUR)</option>
+        <option value="RO">🇷🇴 Romania (EUR)</option>
+        <option value="US">🇺🇸 USA (USD)</option>
+        <option value="UK">🇬🇧 UK (GBP)</option>
+        <option value="DE">🇩🇪 Germany (EUR)</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge" id="activeCountryBanner">Active Region: France</div>
+      <h1>Your Interactive Motorcycle Learning Hub</h1>
+      <p>Explore popular bikes from 125cc to 1200cc (2018–2026), test rider ergonomics in 3D, check local pricing, and pass your country's riding theory exam.</p>
+    </section>
+  </main>
+
+  <script>
+    const countrySelect = document.getElementById('countrySelect');
+    const banner = document.getElementById('activeCountryBanner');
+    const names = {
+      FR: 'France (EUR)',
+      BE: 'Belgium (EUR)',
+      RO: 'Romania (EUR)',
+      US: 'United States (USD)',
+      UK: 'United Kingdom (GBP)',
+      DE: 'Germany (EUR)'
+    };
+
+    const saved = localStorage.getItem('moto_country') || 'FR';
+    countrySelect.value = saved;
+    banner.textContent = 'Active Region: ' + names[saved];
+
+    countrySelect.addEventListener('change', (e) => {
+      const code = e.target.value;
+      localStorage.setItem('moto_country', code);
+      banner.textContent = 'Active Region: ' + names[code];
+    });
+  </script>
+</body>
+</html>
