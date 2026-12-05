@@ -78,3 +78,135 @@
       "FR": { "currency": "EUR", "new_avg": 5499, "used_avg": 3800 },
       "BE": { "currency": "EUR", "new_avg": 5599, "used_avg": 3850 },
       "DE": { "currency": "EUR", "new_avg": 5499, "used_avg": 3800 },
+      "RO": { "currency": "EUR", "new_avg": 5490, "used_avg": 3600 },
+      "UK": { "currency": "GBP", "new_avg": 4999, "used_avg": 3400 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "suzuki-gsx-r125",
+    "name": "Suzuki GSX-R125",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Sport",
+    "engine": "124.4cc Liquid-Cooled DOHC Single",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 137,
+    "seat_height_mm": 785,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 4499, "used_avg": 3100 },
+      "BE": { "currency": "EUR", "new_avg": 4599, "used_avg": 3150 },
+      "DE": { "currency": "EUR", "new_avg": 4599, "used_avg": 3150 },
+      "RO": { "currency": "EUR", "new_avg": 4550, "used_avg": 2950 },
+      "UK": { "currency": "GBP", "new_avg": 4499, "used_avg": 2900 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "husqvarna-svartpilen-125",
+    "name": "Husqvarna Svartpilen 125",
+    "years": "2021–2026",
+    "tier": "125cc",
+    "category": "Scrambler",
+    "engine": "125cc Liquid-Cooled Single",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 146,
+    "seat_height_mm": 820,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 5749, "used_avg": 3900 },
+      "BE": { "currency": "EUR", "new_avg": 5849, "used_avg": 3950 },
+      "DE": { "currency": "EUR", "new_avg": 5994, "used_avg": 4000 },
+      "RO": { "currency": "EUR", "new_avg": 5790, "used_avg": 3700 },
+      "UK": { "currency": "GBP", "new_avg": 4999, "used_avg": 3400 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "yamaha-mt125",
+    "name": "Yamaha MT-125",
+    "years": "2018–2026",
+    "tier": "125cc",
+    "category": "Naked",
+    "engine": "125cc Liquid-Cooled Single (VVA)",
+    "power_kw": 11,
+    "power_hp": 15,
+    "eu_license": "A1 (or B + 125cc training)",
+    "weight_kg": 142,
+    "seat_height_mm": 810,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 5799, "used_avg": 3800 },
+      "BE": { "currency": "EUR", "new_avg": 5799, "used_avg": 3850 },
+      "DE": { "currency": "EUR", "new_avg": 5699, "used_avg": 3800 },
+      "RO": { "currency": "EUR", "new_avg": 5650, "used_avg": 3600 },
+      "UK": { "currency": "GBP", "new_avg": 5200, "used_avg": 3400 },
+      "US": { "currency": "USD", "new_avg": null, "used_avg": null }
+    }
+  },
+  {
+    "id": "kawasaki-ninja-400-500",
+    "name": "Kawasaki Ninja 400 / 500",
+    "years": "2018–2026",
+    "tier": "300-400cc",
+    "category": "Sport",
+    "engine": "399cc–451cc Parallel-Twin",
+    "power_kw": 33.4,
+    "power_hp": 45,
+    "eu_license": "A2",
+    "weight_kg": 168,
+    "seat_height_mm": 785,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 6499, "used_avg": 4600 },
+      "BE": { "currency": "EUR", "new_avg": 6599, "used_avg": 4700 },
+      "DE": { "currency": "EUR", "new_avg": 6495, "used_avg": 4650 },
+      "RO": { "currency": "EUR", "new_avg": 6550, "used_avg": 4400 },
+      "UK": { "currency": "GBP", "new_avg": 6199, "used_avg": 4200 },
+      "US": { "currency": "USD", "new_avg": 5699, "used_avg": 4300 }
+    }
+  },
+  {
+    "id": "honda-cb500-hornet",
+    "name": "Honda CB500F / CB500 Hornet",
+    "years": "2018–2026",
+    "tier": "500-650cc",
+    "category": "Naked",
+    "engine": "471cc Parallel-Twin",
+    "power_kw": 35,
+    "power_hp": 47,
+    "eu_license": "A2 (Native 35 kW)",
+    "weight_kg": 188,
+    "seat_height_mm": 785,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 6999, "used_avg": 4900 },
+      "BE": { "currency": "EUR", "new_avg": 7099, "used_avg": 5000 },
+      "DE": { "currency": "EUR", "new_avg": 6990, "used_avg": 4950 },
+      "RO": { "currency": "EUR", "new_avg": 6950, "used_avg": 4700 },
+      "UK": { "currency": "GBP", "new_avg": 6499, "used_avg": 4400 },
+      "US": { "currency": "USD", "new_avg": 6899, "used_avg": 4800 }
+    }
+  },
+  {
+    "id": "yamaha-mt07",
+    "name": "Yamaha MT-07",
+    "years": "2018–2026",
+    "tier": "700-1200cc",
+    "category": "Naked",
+    "engine": "689cc CP2 Parallel-Twin",
+    "power_kw": 54,
+    "power_hp": 73,
+    "eu_license": "A (or A2 restricted 35 kW)",
+    "weight_kg": 184,
+    "seat_height_mm": 805,
+    "pricing": {
+      "FR": { "currency": "EUR", "new_avg": 7999, "used_avg": 5800 },
+      "BE": { "currency": "EUR", "new_avg": 8199, "used_avg": 5900 },
+      "DE": { "currency": "EUR", "new_avg": 7999, "used_avg": 5850 },
+      "RO": { "currency": "EUR", "new_avg": 8150, "used_avg": 5600 },
+      "UK": { "currency": "GBP", "new_avg": 7300, "used_avg": 5200 },
+      "US": { "currency": "USD", "new_avg": 8599, "used_avg": 6300 }
+    }
+  }
+]
