@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MotoLearn — Motorcycles & Local Pricing</title>
+  <title>MotoLearn — Motorcycles, 3D Fit & Local Pricing</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -27,7 +27,7 @@
       gap: 1rem;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); text-decoration: none; }
     nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
@@ -42,7 +42,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    main { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    main { max-width: 1120px; margin: 2.5rem auto; padding: 0 1.5rem; }
     .page-header {
       background: var(--card);
       padding: 1.75rem 2rem;
@@ -122,11 +122,147 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 0.9rem;
     }
     .price-item small { display: block; color: var(--muted); font-size: 0.75rem; }
     .price-item strong { font-size: 1.05rem; color: #38bdf8; }
+    .fit-btn {
+      width: 100%;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fit-btn:hover { background: var(--accent); color: #fff; }
+
+    /* 3D Studio Modal */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .studio-backdrop.open { display: flex; }
+    .studio-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+    .studio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .close-btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) {
+      .studio-layout { grid-template-columns: 1fr; }
+    }
+    #viewerBox {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+    .viewer-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .controls-box {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .fit-verdict {
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      font-size: 0.88rem;
+    }
+    .fit-verdict strong { display: block; font-size: 0.96rem; margin-bottom: 0.2rem; }
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .acc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .glb-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
     .note { color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; text-align: center; }
   </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header>
@@ -154,7 +290,7 @@
     <section class="page-header">
       <div class="badge" id="activeCountryBanner">Active Region: France (EUR)</div>
       <h1>Motorcycle Catalog (125cc – 1200cc)</h1>
-      <p>Compare 2018–2026 models, check license tiers, seat heights, and estimated regional prices.</p>
+      <p>Compare 2018–2026 models, check license tiers, seat heights, regional prices, and test rider fit in 3D.</p>
     </section>
 
     <div class="filter-bar">
@@ -172,6 +308,62 @@
     <p class="note">*Prices are estimated regional averages (MSRP new / typical used market) excluding dealer prep & local registration fees.</p>
   </main>
 
+  <!-- 3D Rider Fit & Accessory Studio -->
+  <div class="studio-backdrop" id="studioModal" aria-hidden="true">
+    <div class="studio-panel">
+      <div class="studio-top">
+        <div>
+          <span class="badge" id="studioMeta">Seat Height: 810 mm</span>
+          <h2 id="studioTitle" style="margin-top:0.25rem;">3D Fit & Accessory Studio</h2>
+        </div>
+        <button class="close-btn" id="closeStudio">✕ Close</button>
+      </div>
+
+      <div class="studio-layout">
+        <div id="viewerBox">
+          <div class="viewer-hint">Drag to orbit • Scroll to zoom • Right-drag to pan</div>
+        </div>
+
+        <div class="controls-box">
+          <div class="slider-row">
+            <label for="riderHeightSlider">
+              <span>Rider Height</span>
+              <span id="riderHeightValue">175 cm</span>
+            </label>
+            <input type="range" id="riderHeightSlider" min="150" max="205" value="175" />
+          </div>
+
+          <div class="slider-row">
+            <label for="inseamSlider">
+              <span>Inseam (Floor to Crotch)</span>
+              <span id="inseamValue">80 cm</span>
+            </label>
+            <input type="range" id="inseamSlider" min="68" max="98" value="80" />
+          </div>
+
+          <div class="fit-verdict" id="fitVerdict">
+            <strong>Checking reach...</strong>
+            <span>Adjust sliders to test seat reach.</span>
+          </div>
+
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.45rem;">3D Accessories & Reference</div>
+            <div class="toggles-grid">
+              <label class="acc-toggle"><input type="checkbox" id="toggleTopCase" /> Top Case</label>
+              <label class="acc-toggle"><input type="checkbox" id="togglePanniers" /> Side Panniers</label>
+              <label class="acc-toggle"><input type="checkbox" id="toggleWindscreen" /> Windscreen</label>
+              <label class="acc-toggle"><input type="checkbox" id="toggleRider" checked /> Show Rider</label>
+            </div>
+          </div>
+
+          <div class="glb-note" id="glbStatus">
+            Using procedural 3D fit model. Drop <code>.glb</code> assets into <code>models/</code> (e.g. <code>models/yamaha-mt07.glb</code>) to load custom 3D meshes automatically.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const countrySelect = document.getElementById('countrySelect');
     const banner = document.getElementById('activeCountryBanner');
@@ -186,7 +378,6 @@
       UK: 'United Kingdom (GBP)',
       DE: 'Germany (EUR)'
     };
-
     const currencySymbols = { EUR: '€', GBP: '£', USD: '$' };
 
     let allBikes = [];
@@ -214,7 +405,7 @@
 
       bikeGrid.innerHTML = '';
 
-      filtered.forEach(bike => {
+      filtered.forEach((bike, index) => {
         const priceData = bike.pricing[currentCountry] || { currency: 'EUR', new_avg: null, used_avg: null };
         const licenseText = currentCountry === 'US' ? 'US Motorcycle Endorsement' : bike.eu_license;
 
@@ -234,18 +425,30 @@
               <div><span>License</span>${licenseText}</div>
             </div>
           </div>
-          <div class="price-box">
-            <div class="price-item">
-              <small>Avg. New Price</small>
-              <strong>${formatPrice(priceData.new_avg, priceData.currency)}</strong>
+          <div>
+            <div class="price-box">
+              <div class="price-item">
+                <small>Avg. New Price</small>
+                <strong>${formatPrice(priceData.new_avg, priceData.currency)}</strong>
+              </div>
+              <div class="price-item" style="text-align:right;">
+                <small>Avg. Used Price</small>
+                <strong>${formatPrice(priceData.used_avg, priceData.currency)}</strong>
+              </div>
             </div>
-            <div class="price-item" style="text-align:right;">
-              <small>Avg. Used Price</small>
-              <strong>${formatPrice(priceData.used_avg, priceData.currency)}</strong>
-            </div>
+            <button class="fit-btn" data-bike-index="${index}">3D Fit & Accessories →</button>
           </div>
         `;
         bikeGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('.fit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedBike = filtered[Number(btn.dataset.bikeIndex)];
+          if (selectedBike && window.openBikeStudio) {
+            window.openBikeStudio(selectedBike);
+          }
+        });
       });
     }
 
@@ -265,9 +468,9 @@
       });
     });
 
-    fetch('data/bikes.json')
+    fetch('data/bikes.json?v=3')
       .then(res => {
-        if (!res.ok) throw new Error('HTTP ' + res.status + ' — file not found at data/bikes.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(data => {
@@ -278,6 +481,292 @@
         bikeGrid.innerHTML = `<p style="color:#f87171;">Error loading bikes: ${err.message}</p>`;
         console.error(err);
       });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const modal = document.getElementById('studioModal');
+    const closeBtn = document.getElementById('closeStudio');
+    const viewerBox = document.getElementById('viewerBox');
+    const studioTitle = document.getElementById('studioTitle');
+    const studioMeta = document.getElementById('studioMeta');
+    const riderHeightSlider = document.getElementById('riderHeightSlider');
+    const inseamSlider = document.getElementById('inseamSlider');
+    const riderHeightValue = document.getElementById('riderHeightValue');
+    const inseamValue = document.getElementById('inseamValue');
+    const fitVerdict = document.getElementById('fitVerdict');
+    const toggleTopCase = document.getElementById('toggleTopCase');
+    const togglePanniers = document.getElementById('togglePanniers');
+    const toggleWindscreen = document.getElementById('toggleWindscreen');
+    const toggleRider = document.getElementById('toggleRider');
+    const glbStatus = document.getElementById('glbStatus');
+
+    let scene, camera, renderer, controls, bikeGroup, riderGroup, topCaseMesh, panniersMesh, windscreenMesh;
+    let activeBike = null;
+    let customGlbRoot = null;
+    const gltfLoader = new GLTFLoader();
+
+    // Scale: 1 scene unit = 1 meter (1000 mm)
+    const MM_TO_M = 0.001;
+
+    function initThree() {
+      if (renderer) return;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color('#090d16');
+
+      const width = viewerBox.clientWidth || 500;
+      const height = viewerBox.clientHeight || 360;
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.05, 50);
+      camera.position.set(1.8, 1.25, 2.1);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      viewerBox.appendChild(renderer.domElement);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.target.set(0, 0.7, 0);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambient);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.3);
+      dirLight.position.set(2.5, 4, 3);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(4, 16, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      bikeGroup = new THREE.Group();
+      scene.add(bikeGroup);
+
+      riderGroup = new THREE.Group();
+      scene.add(riderGroup);
+
+      window.addEventListener('resize', () => {
+        if (!renderer || !modal.classList.contains('open')) return;
+        const w = viewerBox.clientWidth || 500;
+        const h = viewerBox.clientHeight || 360;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (controls) controls.update();
+        if (renderer && scene && camera) renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function clearGroup(group) {
+      while (group.children.length > 0) {
+        group.remove(group.children[0]);
+      }
+    }
+
+    function buildBikeModel(bike) {
+      clearGroup(bikeGroup);
+      customGlbRoot = null;
+
+      const seatY = (bike.seat_height_mm || 800) * MM_TO_M;
+      const isMini = (bike.category || '').toLowerCase().includes('mini');
+      const wheelRadius = isMini ? 0.22 : 0.31;
+      const wheelbase = isMini ? 1.15 : 1.42;
+
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4, metalness: 0.3 });
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.7, roughness: 0.25 });
+
+      const wheelGeo = new THREE.TorusGeometry(wheelRadius, 0.055, 12, 28);
+      const frontWheel = new THREE.Mesh(wheelGeo, tireMat);
+      frontWheel.position.set(wheelbase / 2, wheelRadius, 0);
+
+      const rearWheel = new THREE.Mesh(wheelGeo, tireMat);
+      rearWheel.position.set(-wheelbase / 2, wheelRadius, 0);
+
+      bikeGroup.add(frontWheel, rearWheel);
+
+      // Seat calibrated to bike's seat_height_mm
+      const seatGeo = new THREE.BoxGeometry(0.52, 0.06, 0.24);
+      const seatMesh = new THREE.Mesh(seatGeo, seatMat);
+      seatMesh.position.set(-0.08, seatY, 0);
+      bikeGroup.add(seatMesh);
+
+      // Fuel tank & chassis block
+      const tankGeo = new THREE.BoxGeometry(0.46, 0.17, 0.26);
+      const tankMesh = new THREE.Mesh(tankGeo, frameMat);
+      tankMesh.position.set(0.22, seatY + 0.08, 0);
+      bikeGroup.add(tankMesh);
+
+      // Handlebars
+      const barGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.68, 12);
+      barGeo.rotateX(Math.PI / 2);
+      const barMesh = new THREE.Mesh(barGeo, metalMat);
+      barMesh.position.set(0.38, seatY + 0.22, 0);
+      bikeGroup.add(barMesh);
+
+      // Accessories
+      const accMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.45 });
+
+      topCaseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.36), accMat);
+      topCaseMesh.position.set(-0.56, seatY + 0.16, 0);
+      topCaseMesh.visible = toggleTopCase.checked;
+      bikeGroup.add(topCaseMesh);
+
+      panniersMesh = new THREE.Group();
+      const bagGeo = new THREE.BoxGeometry(0.38, 0.24, 0.14);
+      const leftBag = new THREE.Mesh(bagGeo, accMat);
+      leftBag.position.set(-0.42, seatY - 0.02, 0.22);
+      const rightBag = new THREE.Mesh(bagGeo, accMat);
+      rightBag.position.set(-0.42, seatY - 0.02, -0.22);
+      panniersMesh.add(leftBag, rightBag);
+      panniersMesh.visible = togglePanniers.checked;
+      bikeGroup.add(panniersMesh);
+
+      const screenMat = new THREE.MeshStandardMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.55,
+        roughness: 0.15
+      });
+      windscreenMesh = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.26, 0.28), screenMat);
+      windscreenMesh.position.set(0.52, seatY + 0.28, 0);
+      windscreenMesh.rotation.z = -0.35;
+      windscreenMesh.visible = toggleWindscreen.checked;
+      bikeGroup.add(windscreenMesh);
+
+      // Optional custom .glb hookup if a file exists in models/<id>.glb
+      const glbPath = `models/${bike.id}.glb`;
+      glbStatus.innerHTML = `Procedural 3D fit model active. Checking for optional <code>${glbPath}</code>...`;
+
+      gltfLoader.load(
+        glbPath,
+        (gltf) => {
+          customGlbRoot = gltf.scene;
+          customGlbRoot.position.set(0, 0, 0);
+          bikeGroup.add(customGlbRoot);
+          glbStatus.innerHTML = `Loaded custom 3D asset: <code>${glbPath}</code> alongside fit & accessory toggles.`;
+        },
+        undefined,
+        () => {
+          glbStatus.innerHTML = `Procedural 3D fit model active. Add <code>${glbPath}</code> in GitHub anytime to swap in a custom .glb mesh.`;
+        }
+      );
+    }
+
+    function buildRiderModel() {
+      clearGroup(riderGroup);
+      riderGroup.visible = toggleRider.checked;
+      if (!activeBike || !toggleRider.checked) return;
+
+      const heightM = Number(riderHeightSlider.value) * 0.01;
+      const seatY = (activeBike.seat_height_mm || 800) * MM_TO_M;
+      const riderMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.55 });
+
+      // Seated torso positioned at seat height
+      const torsoHeight = heightM * 0.34;
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, torsoHeight, 16), riderMat);
+      torso.position.set(-0.06, seatY + torsoHeight / 2 + 0.03, 0);
+      torso.rotation.z = -0.18;
+
+      // Head scaled proportionally to rider height
+      const headRadius = Math.max(0.09, heightM * 0.062);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(headRadius, 16, 16), riderMat);
+      head.position.set(-0.01, seatY + torsoHeight + headRadius + 0.05, 0);
+
+      riderGroup.add(torso, head);
+    }
+
+    function updateErgonomics() {
+      const riderCm = Number(riderHeightSlider.value);
+      const inseamCm = Number(inseamSlider.value);
+      const seatMm = activeBike ? Number(activeBike.seat_height_mm || 800) : 800;
+      const seatCm = seatMm / 10;
+
+      riderHeightValue.textContent = `${riderCm} cm`;
+      inseamValue.textContent = `${inseamCm} cm`;
+
+      // Practical reach approximation: rider needs roughly ~4-6 cm buffer for boot sole + bend
+      const diffCm = inseamCm - seatCm;
+
+      let title = '';
+      let detail = '';
+      let borderColor = '#38bdf8';
+
+      if (diffCm >= 4) {
+        title = 'Comfortable Flat-Foot Reach';
+        detail = `Your ${inseamCm} cm inseam vs. ${seatMm} mm (${seatCm.toFixed(1)} cm) seat height gives confident footing at stops.`;
+        borderColor = '#22c55e';
+      } else if (diffCm >= -3) {
+        title = 'Balls-of-Feet / Slight Bend';
+        detail = `Seat is ${seatMm} mm (${seatCm.toFixed(1)} cm) vs. ${inseamCm} cm inseam. Manageable with solid low-speed balance.`;
+        borderColor = '#38bdf8';
+      } else {
+        title = 'Tiptoe / Taller Reach Required';
+        detail = `Seat is ${seatMm} mm (${seatCm.toFixed(1)} cm) vs. ${inseamCm} cm inseam. Consider a lower seat option or test sitting first.`;
+        borderColor = '#f97316';
+      }
+
+      fitVerdict.style.borderLeftColor = borderColor;
+      fitVerdict.innerHTML = `<strong>${title}</strong><span>${detail}</span>`;
+
+      buildRiderModel();
+    }
+
+    window.openBikeStudio = function (bike) {
+      activeBike = bike;
+      studioTitle.textContent = `${bike.name} — 3D Fit & Accessories`;
+      studioMeta.textContent = `${bike.tier} • Seat Height: ${bike.seat_height_mm} mm • Weight: ${bike.weight_kg} kg`;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+
+      initThree();
+      setTimeout(() => {
+        const w = viewerBox.clientWidth || 500;
+        const h = viewerBox.clientHeight || 360;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }, 20);
+
+      buildBikeModel(bike);
+      updateErgonomics();
+    };
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    riderHeightSlider.addEventListener('input', updateErgonomics);
+    inseamSlider.addEventListener('input', updateErgonomics);
+
+    toggleTopCase.addEventListener('change', () => {
+      if (topCaseMesh) topCaseMesh.visible = toggleTopCase.checked;
+    });
+    togglePanniers.addEventListener('change', () => {
+      if (panniersMesh) panniersMesh.visible = togglePanniers.checked;
+    });
+    toggleWindscreen.addEventListener('change', () => {
+      if (windscreenMesh) windscreenMesh.visible = toggleWindscreen.checked;
+    });
+    toggleRider.addEventListener('change', buildRiderModel);
   </script>
 </body>
 </html>
